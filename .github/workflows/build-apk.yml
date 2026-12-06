@@ -43,12 +43,13 @@ jobs:
       - name: Test light calculations
         run: |
           mkdir -p /tmp/luksomierz-test
-          javac -d /tmp/luksomierz-test app/src/main/java/pl/luksomierz/LightSession.java tests/LightSessionTest.java
+          javac -d /tmp/luksomierz-test app/src/main/java/pl/luksomierz/LightSession.java app/src/main/java/pl/luksomierz/SolarEstimate.java tests/LightSessionTest.java tests/SolarEstimateTest.java
           java -cp /tmp/luksomierz-test LightSessionTest
+          java -cp /tmp/luksomierz-test SolarEstimateTest
       - name: Build signed debug APK
         run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Luksomierz-1.0-APK
+          name: Luksomierz-1.1-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
